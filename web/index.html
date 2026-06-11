@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Кинорекомендатель | PMF vs SVD</title>
+    <link rel="stylesheet" href="styles.css?v=20260608-2" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Демонстрация матричной факторизации</p>
+          <h1>Кинорекомендатель</h1>
+          <p class="hero-text">
+            Современный веб-интерфейс для top-N рекомендаций фильмов на основе
+            обученных моделей PMF и SVD на датасете MovieLens 1M.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#generator">Получить рекомендации</a>
+            <a class="secondary-action" href="#metrics">Посмотреть метрики</a>
+          </div>
+        </div>
+
+        <div class="model-panel glass">
+          <div class="model-card">
+            <span class="model-badge">PMF</span>
+            <h2>Probabilistic Matrix Factorization</h2>
+            <p>
+              Обучает скрытые факторы пользователей и фильмов, чтобы предсказывать
+              персональные оценки по разреженной матрице взаимодействий.
+            </p>
+          </div>
+          <div class="model-card">
+            <span class="model-badge">SVD</span>
+            <h2>Singular Value Decomposition</h2>
+            <p>
+              Строит компактное латентное представление матрицы рейтингов и служит
+              сильной классической базовой моделью для сравнения качества.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="generator" class="workspace">
+        <form class="control-panel glass" id="recommendation-form">
+          <div class="section-heading">
+            <p class="eyebrow">Панель рекомендаций</p>
+            <h2>Сгенерировать подборку</h2>
+          </div>
+
+          <label>
+            <span>ID пользователя</span>
+            <input id="user-id" name="user_id" type="number" min="1" value="1000" required />
+          </label>
+
+          <label>
+            <span>Модель</span>
+            <select id="model" name="model">
+              <option value="pmf">PMF</option>
+              <option value="svd">SVD</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Количество рекомендаций</span>
+            <input id="top-n" name="top_n" type="number" min="1" max="50" value="10" required />
+          </label>
+
+          <button class="submit-button" type="submit">
+            <span>Сгенерировать рекомендации</span>
+            <span class="button-glow"></span>
+          </button>
+
+          <div class="status-message" id="status-message" role="status"></div>
+        </form>
+
+        <section class="results-panel glass">
+          <div class="results-header">
+            <div>
+              <p class="eyebrow">Результат Top-N</p>
+              <h2>Рекомендованные фильмы</h2>
+            </div>
+            <div class="result-chip" id="result-chip">PMF · Пользователь 1000</div>
+          </div>
+
+          <div class="loader" id="loader" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="results-list" id="results-list"></div>
+        </section>
+      </section>
+
+      <section id="metrics" class="insights">
+        <div class="metrics-panel glass">
+          <div class="section-heading">
+            <p class="eyebrow">Оценка качества</p>
+            <h2>Метрики моделей</h2>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>SVD RMSE</span>
+              <strong id="svd-rmse">--</strong>
+            </article>
+            <article class="metric-card">
+              <span>PMF RMSE</span>
+              <strong id="pmf-rmse">--</strong>
+            </article>
+            <article class="metric-card accent">
+              <span>Улучшение PMF</span>
+              <strong id="improvement">--</strong>
+            </article>
+          </div>
+        </div>
+
+        <div class="plot-panel glass">
+          <div class="section-heading">
+            <p class="eyebrow">График обучения</p>
+            <h2>Сходимость PMF</h2>
+          </div>
+          <div class="plot-frame">
+            <img src="/artifacts/plots/pmf_convergence.svg" alt="График сходимости PMF" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
